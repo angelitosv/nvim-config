@@ -1,0 +1,33 @@
+return {
+    "nvim-treesitter/nvim-treesitter",
+    build = ":TSUpdate",
+    event = "VeryLazy",
+    main = "nvim-treesitter.config",
+    opts = {
+        ensure_installed = {
+            "blade",
+            "c",
+            "cpp",
+            "css",
+            "html",
+            "lua",
+            "luadoc",
+            "java",
+            "javadoc",
+            "javascript",
+            "jsdoc",
+            "json",
+            "php",
+            "phpdoc",
+            "python",
+            "rust",
+            "sql",
+            "typescript",
+            "vim",
+            "xml",
+            "yaml",
+        },
+        highlight = { enable = true },
+        indent = { enable = true },
+    }
+}
