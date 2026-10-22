@@ -76,11 +76,6 @@ return {
         filetypes = { "json", "jsonc" },
         root_markers = { "package.json", ".git" },
       },
-      gopls = {
-        cmd = { "gopls" },
-        filetypes = { "go", "gomod", "gowork", "gotmpl" },
-        root_markers = { "go.mod", "go.work", ".git" },
-      },
     }
 
     -- Añade capabilities de cmp a cada servidor

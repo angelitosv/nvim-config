@@ -15,6 +15,7 @@ return {
                 "postgres-language-server",
                 "rust-analyzer",
                 "json-lsp",
+                "gopls",
             },
         })
     end
