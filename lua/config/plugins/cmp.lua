@@ -2,18 +2,20 @@
 
 local cmp = require("cmp")
 local luasnip = require("luasnip")
-local cmp_autopairs = require "nvim-autopairs.completion.cmp"
+local cmp_autopairs = require("nvim-autopairs.completion.cmp")
 
 local M = {}
 
 function M.setup()
+    require("nvim-autopairs").setup({})
+
     cmp.setup({
         window = {
             completion = {
-                border = "rounded"
+                border = "rounded",
             },
             documentation = {
-                border = "rounded"
+                border = "rounded",
             },
         },
         snippet = {
@@ -33,12 +35,12 @@ function M.setup()
                 else
                     fallback()
                 end
-            end, {"i", "s"}),
+            end, { "i", "s" }),
             ["<C-p>"] = cmp.mapping.select_prev_item(),
-            ["<C-y>"] = cmp.mapping.confirm {
+            ["<C-y>"] = cmp.mapping.confirm({
                 behavior = cmp.ConfirmBehavior.Insert,
                 select = true,
-            },
+            }),
             ["<C-Space>"] = cmp.mapping.complete(),
         },
         sources = {
@@ -49,32 +51,31 @@ function M.setup()
         },
     })
 
-    cmp.event:on("confirm_done", cmp_autopairs.on_confirm_done { map_char = { tex = "" } })
+    cmp.event:on("confirm_done", cmp_autopairs.on_confirm_done({ map_char = { tex = "" } }))
 
     cmp.setup.filetype("gitcommit", {
         sources = cmp.config.sources({
             { name = "git" },
-        },{
+        }, {
             { name = "buffer" },
-        })
+        }),
     })
 
     cmp.setup.cmdline({ "/", "?" }, {
         mapping = cmp.mapping.preset.cmdline(),
         sources = {
             { name = "buffer" },
-        }
+        },
     })
 
     cmp.setup.cmdline({ ":" }, {
         mapping = cmp.mapping.preset.cmdline(),
         sources = cmp.config.sources({
-            { name = 'path' },
+            { name = "path" },
         }, {
             { name = "cmdline" },
-        })
+        }),
     })
-
 end
 
 return M

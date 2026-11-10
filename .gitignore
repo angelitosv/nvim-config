@@ -1,1 +1,8 @@
-lazy-lock.json
+# Editor / OS noise
+*.swp
+*.swo
+*~
+.DS_Store
+
+# lazy.nvim lock file MUST be committed for reproducible installs
+# (do not ignore lazy-lock.json)

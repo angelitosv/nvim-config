@@ -1,22 +1,32 @@
 return {
-    "WhoIsSethDaniel/mason-tool-installer.nvim",
-    config = function ()
+    "williamboman/mason-tool-installer.nvim",
+    dependencies = { "williamboman/mason.nvim" },
+    event = "VeryLazy",
+    config = function()
         require("mason-tool-installer").setup({
             ensure_installed = {
+                -- LSP servers
+                "lua-language-server",
+                "gopls",
                 "html-lsp",
                 "css-lsp",
                 "clangd",
                 "tailwindcss-language-server",
-                "lua-language-server",
                 "eslint-lsp",
                 "phpactor",
                 "laravel-ls",
-                "vim-language-server",
                 "postgres-language-server",
                 "rust-analyzer",
                 "json-lsp",
-                "gopls",
+                -- Formatters used by conform.nvim
+                "stylua",
+                "prettierd",
+                "prettier",
+                "clang-format",
+                "php-cs-fixer",
+                "gofumpt",
             },
+            run_on_start = true,
         })
-    end
+    end,
 }

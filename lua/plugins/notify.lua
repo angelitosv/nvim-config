@@ -1,9 +1,9 @@
 return {
     "rcarriga/nvim-notify",
     event = "VeryLazy",
-    config = function ()
+    config = function()
         local notify = require("notify")
-        notify.setup { background_colour = "#000000" }
+        notify.setup({ background_colour = "#000000" })
         vim.notify = notify.notify
     end,
 }

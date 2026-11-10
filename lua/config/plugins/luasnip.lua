@@ -1,10 +1,10 @@
-local ls = require "luasnip"
-local types = require "luasnip.util.types"
+local ls = require("luasnip")
+local types = require("luasnip.util.types")
 
 local M = {}
 
 function M.setup()
-    ls.config.set_config {
+    ls.config.set_config({
         history = true,
         updateevents = "TextChanged,TextChangedI",
         enable_autosnippets = true,
@@ -14,14 +14,14 @@ function M.setup()
                     virt_text = { { "<- Choice", "Error" } },
                 },
             },
-        }
-    }
+        },
+    })
 
     vim.keymap.set({ "i", "s" }, "<c-k>", function()
         if ls.expand_or_jumpable() then
             ls.expand_or_jump()
         end
-    end, { silent = true})
+    end, { silent = true })
 
     vim.keymap.set({ "i", "s" }, "<c-j>", function()
         if ls.jumpable() then
