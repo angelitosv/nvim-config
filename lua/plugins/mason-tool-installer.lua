@@ -1,6 +1,6 @@
 return {
-    "williamboman/mason-tool-installer.nvim",
-    dependencies = { "williamboman/mason.nvim" },
+    "WhoIsSethDaniel/mason-tool-installer.nvim",
+    dependencies = { "mason-org/mason.nvim" },
     event = "VeryLazy",
     config = function()
         require("mason-tool-installer").setup({
